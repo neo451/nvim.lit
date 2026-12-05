@@ -82,7 +82,7 @@ vim.ui.open = (function(overridden)
       elseif vim.endswith(uri, ".pdf") and not vim.startswith(uri, "http") then
          opt = { cmd = { "zathura" } } -- override open app
       end
-      if require("obsidian").api.get_os() == "Wsl" then
+      if require("obsidian.runtime").get_os() == "Wsl" then
          opt = { cmd = { "wsl-open" } }
       end
       return overridden(uri, opt)
@@ -104,10 +104,13 @@ obsidian.setup({
    -- search = {
    --    sort_by = "frecency",
    -- },
+   outline = {
+      enabled = true,
+   },
 
    picker = {
       -- name = false,
-      -- name = "snacks.picker",
+      name = "snacks.picker",
       -- name = "mini.pick",
       -- name = "fzf-lua",
       -- name = "telescope.nvim",
@@ -132,10 +135,6 @@ obsidian.setup({
          ".trash/",
          ".report/",
       },
-   },
-
-   agenda = {
-      file = "Agenda.md",
    },
 
    cache = {

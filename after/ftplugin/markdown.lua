@@ -1,8 +1,7 @@
 vim.lsp.enable("rime_ls")
-vim.lsp.enable("harper_ls")
+-- vim.lsp.enable("harper_ls")
 -- vim.lsp.enable("pele")
 
-require("markdown-plus").setup({})
 -- require("render-markdown").setup({
 --    html = {
 --       comment = { conceal = false },
@@ -20,17 +19,20 @@ vim.keymap.set("n", "<leader>cl", function()
    vim.lsp.codelens.run({})
 end, { buf = 0 })
 
-local header_navigation = require("markdown-plus.headers.navigation")
+pcall(function()
+   require("markdown-plus").setup({})
+   local header_navigation = require("markdown-plus.headers.navigation")
 
-vim.keymap.set("n", "]]", function()
-   header_navigation.next_header()
-   vim.cmd("normal! zz")
-end, { buffer = true, desc = "Jump to next header" })
+   vim.keymap.set("n", "]]", function()
+      header_navigation.next_header()
+      vim.cmd("normal! zz")
+   end, { buffer = true, desc = "Jump to next header" })
 
-vim.keymap.set("n", "[[", function()
-   header_navigation.prev_header()
-   vim.cmd("normal! zz")
-end, { buffer = true, desc = "Jump to previous header" })
+   vim.keymap.set("n", "[[", function()
+      header_navigation.prev_header()
+      vim.cmd("normal! zz")
+   end, { buffer = true, desc = "Jump to previous header" })
+end)
 
 local ts = vim.treesitter
 

@@ -21,13 +21,18 @@ vim.pack.add({
    "https://github.com/catppuccin/nvim",
 
    -- writing
-   -- "https://github.com/MeanderingProgrammer/render-markdown.nvim",
+   "https://github.com/MeanderingProgrammer/render-markdown.nvim",
    "https://github.com/techwizrd/render-latex.nvim",
-   "https://github.com/OXY2DEV/markview.nvim",
-   "https://github.com/YousefHadder/markdown-plus.nvim",
-   "https://github.com/jmbuhr/otter.nvim",
-   "https://github.com/quarto-dev/quarto-nvim",
-   "https://github.com/jalvesaq/zotcite",
+   "https://github.com/dhruvasagar/vim-table-mode",
+   -- "https://github.com/OXY2DEV/markview.nvim",
+   -- "https://github.com/YousefHadder/markdown-plus.nvim",
+   -- "https://github.com/jmbuhr/otter.nvim",
+   -- "https://github.com/quarto-dev/quarto-nvim",
+   -- "https://github.com/jalvesaq/zotcite",
+   --
+   -- ui
+   "https://github.com/nvzone/volt",
+   "https://github.com/nvzone/menu",
 
    -- language
    "https://github.com/atusy/budoux.lua",
@@ -97,6 +102,14 @@ require("lz.n").load({
       ft = "markdown",
       cmd = "Obsidian",
       after = function()
+         vim.cmd.packadd("volt")
+         vim.cmd.packadd("menu")
+         vim.opt.runtimepath:prepend(vim.fn.expand("~/Plugins/obsidian-tui.nvim"))
+         require("obsidian-tui").setup({
+            reveal = function()
+               require("oil").open()
+            end,
+         })
          require("_obsidian")
       end,
    },
