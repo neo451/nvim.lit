@@ -1,5 +1,9 @@
 vim.loader.enable()
 
+-- Local development plugin: add it during init so Neovim sources its
+-- plugin/ directory before opening command-line files.
+vim.opt.rtp:append("~/Plugins/obsidian-bases.nvim/")
+
 vim.pack.add({
    "https://github.com/MagicDuck/grug-far.nvim",
    "https://github.com/igorlfs/nvim-lsp-file-operations",
@@ -62,6 +66,7 @@ vim.pack.add({
 
    -- jj
    "https://github.com/NicholasZolton/neojj",
+   "https://github.com/jceb/jiejie.nvim",
 
    -- lib
    "https://github.com/monok-robeto/nvim.sfx_player",
@@ -99,7 +104,7 @@ require("snacks").setup({
 require("lz.n").load({
    {
       "obsidian.nvim",
-      ft = "markdown",
+      ft = { "markdown", "obsidian-base" },
       cmd = "Obsidian",
       after = function()
          vim.cmd.packadd("volt")
@@ -310,7 +315,7 @@ require("autocmds")
 require("pomodoro").setup()
 require("keymaps")
 
--- vim.opt.statusline = "%!v:lua.require'ui.statusline'.render()"
+vim.opt.statusline = "%!v:lua.require'ui.statusline'.render()"
 
 require("vim._core.ui2").enable({
    msg = {

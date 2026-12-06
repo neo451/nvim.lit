@@ -25,12 +25,6 @@ require("nvim.sfx_player").setup()
 -- local ut = require("obsidian._utils")
 -- vim.keymap.set({ "i", "t" }, "<C-S-x>", ut.create_new_from_picker_prompt)
 
-vim.filetype.add({
-   extension = {
-      base = "yaml",
-   },
-})
-
 --- INTEGRATIONS ---
 
 require("obsidian").register_command("heatmap", { nargs = 0 })
@@ -151,7 +145,7 @@ obsidian.setup({
    },
 
    footer = {
-      enabled = true,
+      enabled = false,
       -- TODO: multiline footer
       -- format = "{{status}}\n{{linked_mentions}}",
       substitutions = {

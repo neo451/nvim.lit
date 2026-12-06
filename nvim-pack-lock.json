@@ -13,6 +13,14 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
+    "blink.cmp-v2": {
+      "rev": "3d3631f641e6e9b60066f269f435d23c524ceeb0",
+      "src": "https://github.com/saghen/blink.cmp"
+    },
+    "blink.lib": {
+      "rev": "fd9a48ebbe6ec30d5dfcc5b42c243941ccdca1aa",
+      "src": "https://github.com/saghen/blink.lib"
+    },
     "budoux.lua": {
       "rev": "049f64f5594e1cb1c74f869a644359c2f570a9dd",
       "src": "https://github.com/atusy/budoux.lua"
@@ -44,6 +52,10 @@
     "jieba.nvim": {
       "rev": "2ca8164c859e8a49d09807a43a4943b46655e148",
       "src": "https://github.com/neo451/jieba.nvim"
+    },
+    "jiejie.nvim": {
+      "rev": "4c69cb8c913d0188a680f1b62f749c0b3b33e0dc",
+      "src": "https://github.com/jceb/jiejie.nvim"
     },
     "jisho.nvim": {
       "rev": "bb4015c9fc45cf0521dfa5441b6c9a218276bf3a",
