@@ -1,3 +1,5 @@
+vim.opt.rtp:append("~/Plugins/feed.nvim/")
+
 local function play_podcast()
    local link = require("feed").get_entry().link
    if link:find("mp3") then

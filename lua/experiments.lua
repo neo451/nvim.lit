@@ -1,8 +1,25 @@
+-- -- jieba.nvim's plugin script installs global mappings. Expose only its Lua
+-- -- modules (not its plugin directory); Markdown installs buffer-local mappings
+-- -- in after/ftplugin/markdown.lua instead.
+-- vim.pack.add({
+--    { src = "https://github.com/neo451/jieba.nvim", name = "jieba.nvim" },
+-- }, {
+--    load = function(plugin)
+--       local path = vim.fs.joinpath(plugin.path, "lua")
+--       package.path = package.path .. ";" .. path .. "/?.lua;" .. path .. "/?/init.lua"
+--    end,
+-- })
 require("qol.search")
 require("qol.easymotion")
 require("qol.lsp_dial")
 require("spell")
 require("babel").enable(true)
+-- require("pomodoro").setup()
+
+-- vim.keymap.set("n", "<leader>fy", function()
+--    require("cliphist_picker").open()
+-- end, { desc = "Clipboard history" })
+
 
 -- require("quickfix")
 -- require("diy.fuzzy").enable(false)

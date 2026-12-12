@@ -1,7 +1,9 @@
 local set = vim.keymap.set
 
-local diy_search = require("qol.search")
-set({ "n", "x" }, "<C-S-;>", diy_search.query_browser, { remap = true })
+-- local diy_search = require("qol.search")
+-- set({ "n", "x" }, "<C-S-;>", diy_search.query_browser, { remap = true })
+
+-----------------------------------------
 
 set("i", "jj", "<esc>l")
 set({ "n", "t" }, "<localleader>T", "<cmd>lua Snacks.terminal()<cr>")
@@ -9,22 +11,23 @@ set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true
 set({ "n", "x" }, "<Down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
 set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 set({ "n", "x" }, "<Up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
+
 -- mini version control!
 set("n", "ycc", function()
    return "yy" .. vim.v.count1 .. "gcc']p"
 end, { remap = true, expr = true })
 
--- LSP
-set("n", "<leader>C", function()
-   vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled({ bufnr = 0 }), { bufnr = 0 })
-
-   vim.notify(vim.lsp.codelens.is_enabled() and "Code Lens Enabled" or "Code Lens Disabled")
-end)
-
-set("n", "<leader>H", function()
-   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
-   vim.notify(vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }) and "Inlay Hint Enabled" or "Inlay Hint Disabled")
-end)
+-- -- LSP
+-- set("n", "<leader>C", function()
+--    vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+--
+--    vim.notify(vim.lsp.codelens.is_enabled() and "Code Lens Enabled" or "Code Lens Disabled")
+-- end)
+--
+-- set("n", "<leader>H", function()
+--    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+--    vim.notify(vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }) and "Inlay Hint Enabled" or "Inlay Hint Disabled")
+-- end)
 
 -- Correct the last Rime commit, accept a link hint, or fix a spelling error.
 set("i", "<C-l>", function()
@@ -95,7 +98,7 @@ set("v", ">", ">gv")
 
 local nmap_leader = function(suffix, rhs, desc, opts)
    opts = opts or {}
-   vim.keymap.set("n", "<Leader>" .. suffix, rhs, vim.tbl_extend("keep", { desc = desc }, opts))
+   set("n", "<Leader>" .. suffix, rhs, vim.tbl_extend("keep", { desc = desc }, opts))
 end
 
 nmap_leader("<leader>x", function()
@@ -158,32 +161,9 @@ nmap_leader("gh", function()
    vim.cmd("Guh obsidian-nvim/obsidian.nvim")
 end, "Open Lazygit")
 
--- b is for 'Buffer'
-local new_scratch_buffer = function()
-   vim.api.nvim_win_set_buf(0, vim.api.nvim_create_buf(true, true))
-end
-
 nmap_leader("ba", "<Cmd>b#<CR>", "alternate")
-nmap_leader("bs", new_scratch_buffer, "scratch")
 set("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 set("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
-
--- Create a new tab
-nmap_leader("tn", "<Cmd>tabnew<CR>", "New [t]ab")
-nmap_leader("tx", "<Cmd>tabclose<CR>", "E[x]clude tab")
-
--- Toggle showing the tabline
-nmap_leader("tt", function()
-   if vim.o.showtabline == 2 then
-      vim.o.showtabline = 0
-   else
-      vim.o.showtabline = 2
-   end
-end, "Toggle [t]abs")
-
--- Navigate tabs
-set("n", "]t", ":tabnext<CR>", { desc = "Next tab", silent = true })
-set("n", "[t", ":tabprevious<CR>", { desc = "Previous tab", silent = true })
 
 nmap_leader("/", function()
    Snacks.picker.grep()
@@ -215,10 +195,6 @@ set("n", "<leader>fp", function()
    Snacks.picker.projects()
 end, { desc = "Find Project" })
 
-set("n", "<leader>fy", function()
-   require("cliphist_picker").open()
-end, { desc = "Clipboard history" })
-
 set("n", "<leader>fR", function()
    Snacks.picker.resume()
 end, { desc = "Resume" })
@@ -228,14 +204,25 @@ set("n", "<leader>fr", function()
    Snacks.picker.recent()
 end, { desc = "Recent" })
 
-set("n", "<leader>.", function()
-   Snacks.scratch()
-end, { desc = "Scratch Pad" })
-
-set("n", "<leader>fp", function()
-   Snacks.picker.projects()
-end, { desc = "Projects" })
-
 set("n", "<leader>P", function()
    Snacks.picker({})
 end, { desc = "All pickers" })
+
+
+-- -- Create a new tab
+-- nmap_leader("tn", "<Cmd>tabnew<CR>", "New [t]ab")
+-- nmap_leader("tx", "<Cmd>tabclose<CR>", "E[x]clude tab")
+--
+-- -- Toggle showing the tabline
+-- nmap_leader("tt", function()
+--    if vim.o.showtabline == 2 then
+--       vim.o.showtabline = 0
+--    else
+--       vim.o.showtabline = 2
+--    end
+-- end, "Toggle [t]abs")
+--
+-- -- Navigate tabs
+-- set("n", "]t", ":tabnext<CR>", { desc = "Next tab", silent = true })
+-- set("n", "[t", ":tabprevious<CR>", { desc = "Previous tab", silent = true })
+

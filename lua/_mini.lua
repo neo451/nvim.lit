@@ -29,7 +29,6 @@ miniclue.setup({
    -- Explicitly opt-in for set of common keys to trigger clue window
    triggers = {
       { mode = "n", keys = "<Leader>" }, -- Leader triggers
-      { mode = "x", keys = "<Leader>" },
       { mode = "n", keys = "\\" }, -- mini.basics
       { mode = "n", keys = "[" }, -- mini.bracketed
       { mode = "n", keys = "]" },
@@ -51,12 +50,16 @@ miniclue.setup({
       { mode = "x", keys = "z" },
    },
 })
--- require("mini.ai").setup({})
+
+require("ui.statusline")
+require("mini.ai").setup({})
 require("mini.surround").setup()
 require("mini.diff").setup({})
-require("mini.git").setup({})
-require("mini.icons").setup()
-MiniIcons.mock_nvim_web_devicons()
+-- require("mini.git").setup({})
+
+local icons = require("mini.icons")
+icons.setup()
+icons.mock_nvim_web_devicons()
 
 require("mini.test").setup({})
 
@@ -66,7 +69,6 @@ require("mini.pick").setup({
    },
 })
 
-require("mini.extra").setup({})
 require("mini.hipatterns").setup({
    highlighters = {
       fixme = { pattern = " FIXME:", group = "MiniHipatternsFixme" },

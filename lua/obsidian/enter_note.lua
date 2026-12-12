@@ -107,12 +107,15 @@ return function(note)
 
    vim.lsp.semantic_tokens.enable(true, { bufnr = bufnr })
 
-   vim.keymap.set({ "n", "x" }, "<leader>ol", actions.link_new, { desc = "Link new" })
+   -- vim.keymap.set({ "n", "x" }, "<leader>ol", actions.link_new, { desc = "Link new" })
    vim.keymap.set({ "n", "x" }, "<leader>oL", actions.link, { desc = "Link" })
 
    pcall(function()
       vim.keymap.set("v", "<leader>nd", function()
          require("nldates").replace_selection({ format = "[[][[]YYYY-MM-DD[]][]]" })
+      end)
+      vim.keymap.set({ "n", "x" }, "<leader>ol", function()
+         require("obsidian.actions").link_inline()
       end)
    end)
 

@@ -21,7 +21,9 @@ vim.api.nvim_create_autocmd("User", {
 })
 
 require("obsidian.yaml_vim_options")
-require("nvim.sfx_player").setup()
+pcall(function()
+   require("nvim.sfx_player").setup()
+end)
 -- local ut = require("obsidian._utils")
 -- vim.keymap.set({ "i", "t" }, "<C-S-x>", ut.create_new_from_picker_prompt)
 
@@ -94,6 +96,8 @@ obsidian.setup({
    trash = {
       enabled = true,
    },
+
+   diagnostics = { workspace = true },
 
    -- search = {
    --    sort_by = "frecency",

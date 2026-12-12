@@ -24,17 +24,17 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
    end,
 })
 
-local PLUGIN_DIR = vim.fs.normalize("~/Plugins/")
-local obsidian_nvim_path = vim.fs.joinpath(PLUGIN_DIR, "obsidian.nvim")
-
-if vim.uv.fs_stat(PLUGIN_DIR) ~= nil then
-   for name in vim.fs.dir(PLUGIN_DIR) do
-      table.insert(library, vim.fs.joinpath(PLUGIN_DIR, name))
-   end
-end
+local DEV_DIR = vim.fs.normalize("~/Plugins/")
+local obsidian_nvim_path = vim.fs.joinpath(DEV_DIR, "obsidian.nvim")
 
 for _, plugin_path in ipairs(vim.g.emmylua_pack_library or {}) do
    table.insert(library, plugin_path)
+end
+
+if vim.uv.fs_stat(DEV_DIR) ~= nil then
+   for name in vim.fs.dir(DEV_DIR) do
+      table.insert(library, vim.fs.joinpath(DEV_DIR, name))
+   end
 end
 
 ---@type vim.lsp.Config

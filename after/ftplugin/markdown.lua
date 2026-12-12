@@ -2,12 +2,12 @@ vim.lsp.enable("rime_ls")
 -- vim.lsp.enable("harper_ls")
 -- vim.lsp.enable("pele")
 
--- require("render-markdown").setup({
---    html = {
---       comment = { conceal = false },
---    },
---    latex = { enabled = false },
--- })
+require("render-markdown").setup({
+   html = {
+      comment = { conceal = false },
+   },
+   latex = { enabled = false },
+})
 
 require("_jieba")
 
