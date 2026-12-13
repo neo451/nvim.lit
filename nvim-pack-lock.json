@@ -33,13 +33,13 @@
       "rev": "adc748e32a0be1267e04e8dd5377079cb866bb71",
       "src": "https://github.com/YousefHadder/markdown-plus.nvim"
     },
+    "menu": {
+      "rev": "7a0a4a2896b715c066cfbe320bdc048091874cc6",
+      "src": "https://github.com/nvzone/menu"
+    },
     "mini.nvim": {
       "rev": "0c217d265e70fa769ddd4f86d2d147134ed315a4",
       "src": "https://github.com/nvim-mini/mini.nvim"
-    },
-    "neogit": {
-      "rev": "cfc6900807fdd7b0da77dfdb4ecba8a3cb06ed9e",
-      "src": "https://github.com/NeogitOrg/neogit"
     },
     "no-neck-pain.nvim": {
       "rev": "02a835c850a4059cc3c3b7b23ab78f286d56cef8",
@@ -58,6 +58,10 @@
       "rev": "b01b38ee78db96404c139f6c8f50a44be55fe66e",
       "src": "https://github.com/stevearc/oil.nvim"
     },
+    "quicker.nvim": {
+      "rev": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69",
+      "src": "https://github.com/stevearc/quicker.nvim"
+    },
     "render-markdown.nvim": {
       "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
@@ -65,6 +69,14 @@
     "snacks.nvim": {
       "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
       "src": "https://github.com/folke/snacks.nvim"
+    },
+    "tiny-code-action.nvim": {
+      "rev": "91a9c32228e9a7761d241023d9ebb9d11d8fb10d",
+      "src": "https://github.com/rachartier/tiny-code-action.nvim"
+    },
+    "volt": {
+      "rev": "4351c5cd790a0d39491c4d5c75dd62d7db3d3414",
+      "src": "https://github.com/nvzone/volt"
     }
   }
 }

@@ -50,10 +50,6 @@ require("obsidian.entities").setup({
 --- OPEN ---
 
 local handlers = {
-   jisho = function(uri)
-      local query = uri:gsub(vim.pesc("jisho://"), "")
-      vim.cmd("Jisho " .. query)
-   end,
    man = function(uri)
       local query = uri:gsub(vim.pesc("man://"), "")
       vim.cmd("Man " .. query)

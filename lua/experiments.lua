@@ -1,3 +1,11 @@
+vim.api.nvim_create_autocmd("BufEnter", {
+   pattern = "guh://*",
+   callback = function(ev)
+      vim.lsp.start(vim.lsp.config.guh_ls, { bufnr = ev.buf })
+   end,
+   desc = "Attach Guh code-action LSP to guh:// buffers",
+})
+
 -- -- jieba.nvim's plugin script installs global mappings. Expose only its Lua
 -- -- modules (not its plugin directory); Markdown installs buffer-local mappings
 -- -- in after/ftplugin/markdown.lua instead.
@@ -9,6 +17,7 @@
 --       package.path = package.path .. ";" .. path .. "/?.lua;" .. path .. "/?/init.lua"
 --    end,
 -- })
+
 require("qol.search")
 require("qol.easymotion")
 require("qol.lsp_dial")
@@ -19,7 +28,6 @@ require("babel").enable(true)
 -- vim.keymap.set("n", "<leader>fy", function()
 --    require("cliphist_picker").open()
 -- end, { desc = "Clipboard history" })
-
 
 -- require("quickfix")
 -- require("diy.fuzzy").enable(false)
