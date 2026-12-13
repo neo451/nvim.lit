@@ -19,7 +19,7 @@ vim.pack.add({
 
    -- git
    "https://github.com/justinmk/guh.nvim",
-   -- "https://github.com/esmuellert/codediff.nvim",
+   "https://github.com/esmuellert/codediff.nvim",
 
    -- files
    "https://github.com/stevearc/oil.nvim",
@@ -29,9 +29,9 @@ vim.pack.add({
 
    -- -- writing
    "https://github.com/MeanderingProgrammer/render-markdown.nvim",
+   "https://github.com/YousefHadder/markdown-plus.nvim",
    -- "https://github.com/dhruvasagar/vim-table-mode",
    -- "https://github.com/OXY2DEV/markview.nvim",
-   -- "https://github.com/YousefHadder/markdown-plus.nvim",
    -- "https://github.com/jmbuhr/otter.nvim",
    -- "https://github.com/quarto-dev/quarto-nvim",
    -- "https://github.com/jalvesaq/zotcite",
@@ -40,15 +40,11 @@ vim.pack.add({
    -- "https://github.com/atusy/budoux.lua",
    -- "https://github.com/Imngzx/jisho.nvim",
    --
-   -- --- db
-   -- "https://github.com/kkharji/sqlite.lua",
-   --
-   --
    -- -- ui
-   -- "https://github.com/shortcuts/no-neck-pain.nvim",
+   "https://github.com/shortcuts/no-neck-pain.nvim",
    -- "https://github.com/rachartier/tiny-code-action.nvim",
    --
-   -- "https://github.com/stevearc/conform.nvim",
+   "https://github.com/stevearc/conform.nvim",
    --
    -- treesitter
    {
@@ -74,10 +70,28 @@ end, vim.pack.get())
 require("_mini")
 require("_treesitter")
 
+-- List bookmarks
+local function list_bookmarks()
+   local snacks = require("snacks")
+   return snacks.picker.marks({ filter_marks = "A-I" })
+end
+vim.keymap.set("n", "<leader>bb", list_bookmarks, { desc = "List bookmarks" })
+
 require("snacks").setup({
    notifier = { enabled = true, timeout = 3000 },
    input = { enabled = true },
    -- statuscolumn = { enabled = true },
+   picker = {
+      marks = {
+         transform = function(item)
+            if item.label and item.label:match("^[A-I]$") and item then
+               item.label = "" .. string.byte(item.label) - string.byte("A") + 1 .. ""
+               return item
+            end
+            return false
+         end,
+      },
+   },
 })
 
 require("lz.n").load({
@@ -127,6 +141,7 @@ require("lz.n").load({
             formatters_by_ft = {
                lua = { "stylua" },
                markdown = { "prettier" },
+               nix = { "alejandra" },
             },
             format_on_save = {
                -- These options will be passed to conform.format()
@@ -235,3 +250,58 @@ require("vim._core.ui2").enable({
 vim.cmd.colorscheme("catppuccin")
 
 -- require("_feed")
+--
+---- plugin/marks.lua
+
+-- [=[0123456789()[]{}.<>^'"]=] ..
+local mark_names = vim.split("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", "")
+
+local au = vim.api.nvim_create_augroup("mark_signs", { clear = true })
+local ns = vim.api.nvim_create_namespace("mark_signs")
+
+local iter_marks = function(buf, cb)
+   local line_count = vim.api.nvim_buf_line_count(buf)
+   for _, name in ipairs(mark_names) do
+      local lnum = vim.api.nvim_buf_get_mark(buf, name)[1]
+      if lnum > 0 and lnum <= line_count then
+         cb(name, lnum)
+      end
+   end
+end
+
+vim.api.nvim_create_autocmd("MarkSet", {
+   group = au,
+   desc = "Remove overlapping letter marks on the same line",
+   callback = function(e)
+      local new_name, new_line = e.data.name, e.data.line
+      if not new_name:match("%a") or new_line == 0 then
+         return
+      end
+      iter_marks(e.buf, function(name, lnum)
+         if name:match("%a") and new_line == lnum and new_name ~= name then
+            vim.cmd.delmark(name)
+         end
+      end)
+   end,
+})
+
+-- NOTE: After neovim#39218 (NVIM 0.12.2+), `MarkSet` also fires on deletion,
+-- so the event can be changed to `{ "BufRead", "MarkSet" }`.
+-- WARN: `MarkSet` currently only supports `[a-zA-Z]` marks.
+vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold" }, {
+   group = au,
+   desc = "Frequently update mark signs",
+   callback = function(e)
+      vim.api.nvim_buf_clear_namespace(e.buf, ns, 0, -1)
+      local is_normal_buf = vim.bo[e.buf].buftype == ""
+      iter_marks(e.buf, function(name, lnum)
+         if not is_normal_buf and not name:match("%a") then
+            return
+         end
+         vim.api.nvim_buf_set_extmark(e.buf, ns, lnum - 1, 0, {
+            sign_text = name,
+            sign_hl_group = "DiagnosticHint",
+         })
+      end)
+   end,
+})

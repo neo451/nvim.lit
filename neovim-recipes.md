@@ -12,13 +12,11 @@
 
 ### Navigation / bookmarks / marks
 
-- [ ] `[nav]` Bookmarks in 50 LOC using native global marks (Harpoon simplified) — <https://github.com/neovim/neovim/discussions/33335>
 - [ ] `[nav]` Mark signs — <https://github.com/neovim/neovim/discussions/39260>
 - [ ] `[nav]` Virtual line marks (#inline) — <https://github.com/neovim/neovim/discussions/36148>
 
 ### Clipboard / yank
 
-- [ ] `[clipboard]` `gy` copy last yanked text to clipboard — <https://github.com/neovim/neovim/discussions/34076>
 - [ ] `[clipboard]` Clipipe: fast copy/paste on Windows/WSL — <https://github.com/neovim/neovim/discussions/35691>
 
 ### LSP / completion
@@ -28,24 +26,7 @@
 - [ ] `[lsp]` In-process LSP for code completion using ripgrep — <https://github.com/neovim/neovim/discussions/39613>
 - [ ] `[lsp]` Sample usage of `textDocument/completion` — <https://github.com/neovim/neovim/discussions/39513>
 - [ ] `[lsp]` LSP config: `on_new_config` vs `root_dir`, `reuse_client` (justinmk) — <https://github.com/neovim/neovim/discussions/34126>
-- [ ] `[lsp]` Code actions lightbulb — <https://github.com/neovim/neovim/discussions/41197>
-- [ ] `[lsp]` How to migrate lspconfig to 0.11 (pinned Q&A) — <https://github.com/neovim/neovim/discussions/categories/show-and-tell>
 - [ ] `[lsp]` Undim hovered diagnostic (unnecessary/deprecated) — <https://github.com/neovim/neovim/discussions/32513>
-- [ ] `[lsp]` Neovim as a test harness for an LSP implementation — <https://github.com/neovim/neovim/discussions/41335>
-
-### UI / plugins
-
-- [ ] `[ui]` Notes on configuring statusline, winbar, tabline — <https://github.com/neovim/neovim/discussions/34420>
-- [ ] `[ui]` One-file statusline plugin — <https://github.com/neovim/neovim/discussions/36955>
-- [ ] `[ui]` Example plugin modifying Neovim's UI with Lua (OXY2DEV) — <https://github.com/neovim/neovim/discussions/33971>
-- [ ] `[ui]` fibrous.nvim — React-like inline UI framework w/ CSS-like box model — <https://github.com/neovim/neovim/discussions/40672>
-
-### Git / code review
-
-- [ ] `[git]` Git blame for the poor — <https://github.com/neovim/neovim/discussions/35678>
-- [ ] `[git]` Inline diff plugin — VSCode-style, word-level, live — <https://github.com/neovim/neovim/discussions/38317>
-- [ ] `[git]` atlas.nvim — PR reviews & issues inside Neovim — <https://github.com/neovim/neovim/discussions/41117>
-- [ ] `[github]` `vim.ui.open`: open GitHub PRs/issues under cursor — <https://github.com/neovim/neovim/discussions/37490>
 
 ### Terminal / workflow
 
@@ -57,29 +38,6 @@
 - [ ] `[calendar]` calendar.nvim (wsdjeg) — <https://github.com/neovim/neovim/discussions/37200>
 - [ ] `[debug]` Generic runtime stacktrace parser — <https://github.com/neovim/neovim/discussions/38065>
 - [ ] `[math]` convy.nvim & calcium.nvim math suite — <https://github.com/neovim/neovim/discussions/40122>
-
-### Performance / infra
-
-- [ ] `[performance]` Long-term benchmark of `vim.loader` (lewis6991) — <https://github.com/neovim/neovim/discussions/36905>
-- [ ] `[build]` Build & install Neovim from source on ARM64 Debian — <https://github.com/neovim/neovim/discussions/32308>
-- [ ] `[gui]` leguinvim — GUI with non-monospace font support — <https://github.com/neovim/neovim/discussions/37235>
-- [ ] `[gui]` Nvmm — Neovim GUI for Mac — <https://github.com/neovim/neovim/discussions/41263>
-- [ ] `[remote]` Remote SSH plugin (peer-to-peer) — <https://github.com/neovim/neovim/discussions/34757>
-- [ ] `[scrolling]` VSCode-like mouse scrolling — <https://github.com/neovim/neovim/discussions/31751>
-
----
-
-## Reddit — r/neovim (top, last ~3 months)
-
-### Neovim 0.13 features (recipes/how-tos)
-
-- [ ] `[0.13] [directory]` New built-in `dir.lua` directory viewer (review + customization) — <https://www.reddit.com/r/neovim/comments/1vz7x0v/neovim_013_is_getting_a_new_builtin_directory/>
-- [ ] `[0.13] [multicursor]` Multicursor in 0.13 — review & examples (basic→advanced) — <https://www.reddit.com/r/neovim/comments/1w5pf3o/multicursor_in_neovim_013_review_and_examples/>
-- [ ] `[0.13] [multicursor] [blog]` "How to use multiple cursors in 0.13" (Oli Morris blog) — <https://www.reddit.com/r/neovim/comments/1w61b28/how_to_use_multiple_cursors_in_neovim_013/>
-- [ ] `[0.13] [images]` `vim.ui.img` — new image API explained — <https://www.reddit.com/r/neovim/comments/1w2rjor/vimuiimg_neovim_013s_new_api_for_images/>
-- [ ] `[0.13] [images] [markdown]` Markdown images in 0.13, no plugin (full source) — <https://www.reddit.com/r/neovim/comments/1w4ie5n/markdown_images_in_neovim_013_no_plugin_needed/>
-- [ ] `[0.13] [autoread]` `autoread` + new file watcher (great for AI agents) — <https://www.reddit.com/r/neovim/comments/1w7ao3n/quick_video_about_autoread_and_new_file_watcher/>
-- [ ] `[0.13] [session]` The "session revolution" (SessionWritePre, plugin session support) — <https://www.reddit.com/r/neovim/comments/1vj4zcp/neovim_the_session_revolution/>
 
 ### Text editing / motions
 
@@ -138,8 +96,6 @@
 ## Notes
 
 - **Highest signal-to-noise recipes** (tiny-Lua snippets worth porting first):
-  - `vim.ui.select` in ~40 LOC
-  - Bookmarks in ~50 LOC (native global marks)
   - EasyMotion in ~60 LOC
   - Oil live-preview in ~30 LOC
   - `gy` copy-last-yank-to-clipboard mapping

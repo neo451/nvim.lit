@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "agentic.nvim": {
-      "rev": "4750d6ce4298b3018dd67f975a1457afbeeaa09f",
-      "src": "https://github.com/carlos-algms/agentic.nvim"
-    },
     "blink-cmp-words": {
       "rev": "d6a56f532a1826b4f3aeed4d5e2fe7b8743a9244",
       "src": "https://github.com/archie-judd/blink-cmp-words"
@@ -13,53 +9,21 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
-    "blink.cmp-v2": {
-      "rev": "548789e0c5c799405d78fca3c89b2f855c1e5d10",
-      "src": "https://github.com/saghen/blink.cmp"
-    },
-    "blink.lib": {
-      "rev": "e53ebc7dbb1794c97788c85c7c6100c0403ff586",
-      "src": "https://github.com/saghen/blink.lib"
-    },
-    "budoux.lua": {
-      "rev": "049f64f5594e1cb1c74f869a644359c2f570a9dd",
-      "src": "https://github.com/atusy/budoux.lua"
-    },
     "codediff.nvim": {
       "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
       "src": "https://github.com/esmuellert/codediff.nvim"
     },
     "conform.nvim": {
-      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "friendly-snippets": {
       "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
-    "fzf-lua": {
-      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
-      "src": "https://github.com/ibhagwan/fzf-lua"
-    },
-    "grug-far.nvim": {
-      "rev": "91b7e58b6ffc6ddad5acb7a7c1df21257724449e",
-      "src": "https://github.com/MagicDuck/grug-far.nvim"
-    },
     "guh.nvim": {
       "rev": "bb67084d8a22ecfe12406c7e9e29b99db382cd6d",
       "src": "https://github.com/justinmk/guh.nvim"
-    },
-    "jieba.nvim": {
-      "rev": "2ca8164c859e8a49d09807a43a4943b46655e148",
-      "src": "https://github.com/neo451/jieba.nvim"
-    },
-    "jiejie.nvim": {
-      "rev": "4c69cb8c913d0188a680f1b62f749c0b3b33e0dc",
-      "src": "https://github.com/jceb/jiejie.nvim"
-    },
-    "jisho.nvim": {
-      "rev": "bb4015c9fc45cf0521dfa5441b6c9a218276bf3a",
-      "src": "https://github.com/Imngzx/jisho.nvim"
     },
     "lz.n": {
       "rev": "c368ae2c6cc6b58a598adcee2cbfc36d341053f2",
@@ -69,25 +33,13 @@
       "rev": "adc748e32a0be1267e04e8dd5377079cb866bb71",
       "src": "https://github.com/YousefHadder/markdown-plus.nvim"
     },
-    "markview.nvim": {
-      "rev": "120f9a1811e61859e3c68d7b0eae474068b41b95",
-      "src": "https://github.com/OXY2DEV/markview.nvim"
-    },
-    "menu": {
-      "rev": "7a0a4a2896b715c066cfbe320bdc048091874cc6",
-      "src": "https://github.com/nvzone/menu"
-    },
     "mini.nvim": {
       "rev": "0c217d265e70fa769ddd4f86d2d147134ed315a4",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
-    "neojj": {
-      "rev": "3609732e76b5b38ee66db6e07947342afa2b2da3",
-      "src": "https://github.com/NicholasZolton/neojj"
-    },
-    "nightfox.nvim": {
-      "rev": "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a",
-      "src": "https://github.com/edeneast/nightfox.nvim"
+    "neogit": {
+      "rev": "cfc6900807fdd7b0da77dfdb4ecba8a3cb06ed9e",
+      "src": "https://github.com/NeogitOrg/neogit"
     },
     "no-neck-pain.nvim": {
       "rev": "02a835c850a4059cc3c3b7b23ab78f286d56cef8",
@@ -97,42 +49,14 @@
       "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
       "src": "https://github.com/catppuccin/nvim"
     },
-    "nvim-lsp-file-operations": {
-      "rev": "679cc6921a04d75748e22e2cf34e7c0c347f308c",
-      "src": "https://github.com/igorlfs/nvim-lsp-file-operations"
-    },
     "nvim-treesitter": {
       "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
-    "nvim.sfx_player": {
-      "rev": "360145045f759eaee6b28db77781f6b6b8fbd052",
-      "src": "https://github.com/monok-robeto/nvim.sfx_player"
-    },
     "oil.nvim": {
       "rev": "b01b38ee78db96404c139f6c8f50a44be55fe66e",
       "src": "https://github.com/stevearc/oil.nvim"
-    },
-    "otter.nvim": {
-      "rev": "0c8ee9b6744e499406ae7da7ca75e753a8ee0698",
-      "src": "https://github.com/jmbuhr/otter.nvim"
-    },
-    "plenary.nvim": {
-      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
-      "src": "https://github.com/nvim-lua/plenary.nvim"
-    },
-    "quarto-nvim": {
-      "rev": "17f1e5d664bc615478230dc0240666329efacf9b",
-      "src": "https://github.com/quarto-dev/quarto-nvim"
-    },
-    "quicker.nvim": {
-      "rev": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69",
-      "src": "https://github.com/stevearc/quicker.nvim"
-    },
-    "render-latex.nvim": {
-      "rev": "129bce432c822300ad8b0c5f573fcf4ef42d4e52",
-      "src": "https://github.com/techwizrd/render-latex.nvim"
     },
     "render-markdown.nvim": {
       "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
@@ -141,34 +65,6 @@
     "snacks.nvim": {
       "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
       "src": "https://github.com/folke/snacks.nvim"
-    },
-    "sqlite.lua": {
-      "rev": "50092d60feb242602d7578398c6eb53b4a8ffe7b",
-      "src": "https://github.com/kkharji/sqlite.lua"
-    },
-    "telescope.nvim": {
-      "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
-      "src": "https://github.com/nvim-telescope/telescope.nvim"
-    },
-    "tiny-code-action.nvim": {
-      "rev": "91a9c32228e9a7761d241023d9ebb9d11d8fb10d",
-      "src": "https://github.com/rachartier/tiny-code-action.nvim"
-    },
-    "tokyonight.nvim": {
-      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
-      "src": "https://github.com/folke/tokyonight.nvim"
-    },
-    "vim-table-mode": {
-      "rev": "bb025308a45c67c7c8f0763ba37bc2ee3f534df0",
-      "src": "https://github.com/dhruvasagar/vim-table-mode"
-    },
-    "volt": {
-      "rev": "4351c5cd790a0d39491c4d5c75dd62d7db3d3414",
-      "src": "https://github.com/nvzone/volt"
-    },
-    "zotcite": {
-      "rev": "f57a5ebc67bd7768da1abd5ba270ec7426b32c6a",
-      "src": "https://github.com/jalvesaq/zotcite"
     }
   }
 }

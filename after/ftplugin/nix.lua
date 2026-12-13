@@ -1,1 +1,1 @@
--- vim.lsp.enable({ "nixd" })
+vim.lsp.enable({ "nixd" })
