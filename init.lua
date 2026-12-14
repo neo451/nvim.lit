@@ -185,8 +185,6 @@ vim.cmd("packadd nvim.difftool")
 vim.cmd("packadd nohlsearch")
 vim.cmd("packadd cfilter")
 
--- require("lsp-file-operations").setup({})
-
 require("options")
 require("experiments")
 require("autocmds")

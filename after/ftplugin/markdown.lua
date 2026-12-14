@@ -9,8 +9,6 @@ require("render-markdown").setup({
    latex = { enabled = false },
 })
 
-require("_jieba")
-
 vim.wo.conceallevel = 3
 
 vim.lsp.codelens.enable(true, { bufnr = 0 })

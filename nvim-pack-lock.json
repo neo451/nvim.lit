@@ -14,7 +14,7 @@
       "src": "https://github.com/esmuellert/codediff.nvim"
     },
     "conform.nvim": {
-      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "friendly-snippets": {
@@ -24,6 +24,10 @@
     "guh.nvim": {
       "rev": "bb67084d8a22ecfe12406c7e9e29b99db382cd6d",
       "src": "https://github.com/justinmk/guh.nvim"
+    },
+    "jieba.nvim": {
+      "rev": "2ca8164c859e8a49d09807a43a4943b46655e148",
+      "src": "https://github.com/neo451/jieba.nvim"
     },
     "lz.n": {
       "rev": "c368ae2c6cc6b58a598adcee2cbfc36d341053f2",
@@ -38,11 +42,11 @@
       "src": "https://github.com/nvzone/menu"
     },
     "mini.nvim": {
-      "rev": "0c217d265e70fa769ddd4f86d2d147134ed315a4",
+      "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "no-neck-pain.nvim": {
-      "rev": "02a835c850a4059cc3c3b7b23ab78f286d56cef8",
+      "rev": "c8fd09491f66be7b8efb7e95d56ed587e2028bff",
       "src": "https://github.com/shortcuts/no-neck-pain.nvim"
     },
     "nvim": {
@@ -50,12 +54,12 @@
       "src": "https://github.com/catppuccin/nvim"
     },
     "nvim-treesitter": {
-      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
     "oil.nvim": {
-      "rev": "b01b38ee78db96404c139f6c8f50a44be55fe66e",
+      "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim"
     },
     "quicker.nvim": {
@@ -67,12 +71,8 @@
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "snacks.nvim": {
-      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
       "src": "https://github.com/folke/snacks.nvim"
-    },
-    "tiny-code-action.nvim": {
-      "rev": "91a9c32228e9a7761d241023d9ebb9d11d8fb10d",
-      "src": "https://github.com/rachartier/tiny-code-action.nvim"
     },
     "volt": {
       "rev": "4351c5cd790a0d39491c4d5c75dd62d7db3d3414",
