@@ -29,7 +29,7 @@ local function _query_browser(input)
    local q, prefix = extract_prefix(input)
    if not looks_like_url(input) then
       local format = config.query_map[prefix]
-      q = format:format(vim.uri_encode(q))
+      q = format:format(vim.uri.encode(q))
    end
    vim.ui.open(q)
 end

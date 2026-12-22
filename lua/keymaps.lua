@@ -125,6 +125,52 @@ set("i", ";", ";<c-g>u")
 set("v", "<", "<gv")
 set("v", ">", ">gv")
 
+-- CmdAtom repeat examples: https://neovim.io/doc/user/repeat.html#action-repeat
+local last ---@type vim.event.cmdatom.data?
+vim.api.nvim_create_autocmd("CmdAtom", {
+   callback = function(ev)
+      -- Skip edits, and the "," mapping itself.
+      local motion = ev.data.moved or ev.match == "motion"
+      if motion and not (ev.data.changed or ev.data.lhs == ",") then
+         last = ev.data
+      end
+   end,
+})
+
+set("n", ",", function()
+   -- CmdAtom is deferred; schedule the replay, in case "," follows a motion.
+   vim.schedule(function()
+      if last then
+         vim.api.nvim_feedkeys(last.keys or last.lhs, last.keys and "n" or "m", false)
+      end
+   end)
+end, { desc = "Repeat last motion" })
+
+local last_change ---@type vim.event.cmdatom.data?
+vim.api.nvim_create_autocmd("CmdAtom", {
+   callback = function(ev)
+      local is_redo_or_undo = ev.data.changed and (ev.data.undoseq or 0) <= (vim.b[ev.buf].maxseq or 0)
+      vim.b[ev.buf].maxseq = math.max(vim.b[ev.buf].maxseq or 0, ev.data.undoseq or 0)
+      if ev.data.changed and not is_redo_or_undo and ev.data.lhs ~= "." then
+         last_change = ev.data
+      end
+   end,
+})
+set("n", ".", function()
+   -- Multicursors: degrade to builtin "." (cascades).
+   local mc = vim.api.nvim_create_namespace("nvim.multicursor")
+   if #vim.api.nvim_buf_get_extmarks(0, mc, 0, -1, { limit = 1 }) > 0 then
+      vim.api.nvim_feedkeys(".", "n", false)
+      return
+   end
+   -- CmdAtom is deferred; schedule the replay, in case "." follows an edit.
+   vim.schedule(function()
+      if last_change then
+         vim.api.nvim_feedkeys(last_change.keys or last_change.lhs, last_change.keys and "n" or "m", false)
+      end
+   end)
+end, { desc = "Repeat last edit" })
+
 local nmap_leader = function(suffix, rhs, desc, opts)
    opts = opts or {}
    set("n", "<Leader>" .. suffix, rhs, vim.tbl_extend("keep", { desc = desc }, opts))

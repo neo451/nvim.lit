@@ -3,7 +3,7 @@ local function insert_song_highlight()
       types = { "music_track" },
       on_select = function(model)
          vim.api.nvim_put(
-            { ("> %s - %s (%s)"):format(table.concat(model.artists, ","), model.title, model.year) },
+            { ("%s - %s (%s)"):format(table.concat(model.artists, ","), model.title, model.year) },
             "c",
             true,
             false

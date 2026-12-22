@@ -85,24 +85,7 @@ require("snacks").setup({
 })
 
 require("lz.n").load({
-   {
-      "obsidian.nvim",
-      ft = { "markdown", "obsidian-base" },
-      cmd = "Obsidian",
-      after = function()
-         vim.cmd.packadd("volt")
-         vim.cmd.packadd("menu")
-         pcall(function()
-            vim.opt.runtimepath:prepend(vim.fn.expand("~/Plugins/obsidian-tui.nvim"))
-            require("obsidian-tui").setup({
-               reveal = function()
-                  require("oil").open()
-               end,
-            })
-         end)
-         require("_obsidian")
-      end,
-   },
+   -- The local obsidian.nvim checkout is registered in after/plugin/obsidian.lua.
    {
       "oil.nvim",
       after = function()

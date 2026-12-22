@@ -159,7 +159,7 @@ local function copy_file()
          if api.get_os() == api.OSType.Windows then
             uri_path = uri_path:gsub("/", "\\\\")
          end
-         value = ("obsidian://open?vault=%s&file=%s"):format(vim.uri_encode(vault_name), vim.uri_encode(uri_path))
+         value = ("obsidian://open?vault=%s&file=%s"):format(vim.uri.encode(vault_name), vim.uri_encode(uri_path))
       elseif mode == "Vault-relative path" then
          value = vault_path
       else

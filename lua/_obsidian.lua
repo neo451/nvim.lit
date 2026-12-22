@@ -128,6 +128,7 @@ obsidian.setup({
          "Source/",
          ".trash/",
          ".report/",
+         ".ralph/",
       },
    },
 
