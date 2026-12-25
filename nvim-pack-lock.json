@@ -74,6 +74,14 @@
       "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
       "src": "https://github.com/folke/snacks.nvim"
     },
+    "tabnv.nvim": {
+      "rev": "e74c118efa4196db675f0a8ccfccfd3c0d4926b9",
+      "src": "https://github.com/thiru/tabnv.nvim"
+    },
+    "unnest.nvim": {
+      "rev": "e9e269134ad85eb45c4e1fa3654801be0d3641b7",
+      "src": "https://github.com/brianhuster/unnest.nvim"
+    },
     "volt": {
       "rev": "4351c5cd790a0d39491c4d5c75dd62d7db3d3414",
       "src": "https://github.com/nvzone/volt"

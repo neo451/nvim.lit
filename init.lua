@@ -4,6 +4,10 @@ vim.loader.enable()
 vim.opt.rtp:append("~/Plugins/obsidian-bases.nvim/")
 
 vim.pack.add({
+   -- experiments
+   "https://github.com/thiru/tabnv.nvim",
+   "https://github.com/brianhuster/unnest.nvim",
+
    "https://github.com/lumen-oss/lz.n",
    "https://github.com/folke/snacks.nvim",
    "https://github.com/rafamadriz/friendly-snippets",
@@ -163,6 +167,10 @@ require("lz.n").load({
    },
 })
 
+require("tabnv").setup({
+   lualine_enabled = false,
+})
+
 vim.cmd("packadd nvim.undotree")
 vim.cmd("packadd nvim.difftool")
 vim.cmd("packadd nohlsearch")
@@ -181,4 +189,11 @@ require("vim._core.ui2").enable({
 
 -- require("_feed")
 
+require("catppuccin").setup({
+   custom_highlights = function(colors)
+      return {
+         RenderMarkdownInlineHighlight = { fg = colors.base, bg = colors.yellow, style = { "bold" } },
+      }
+   end,
+})
 vim.cmd.colorscheme("catppuccin")

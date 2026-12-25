@@ -283,19 +283,19 @@ set("n", "<leader>P", function()
    Snacks.picker({})
 end, { desc = "All pickers" })
 
--- -- Create a new tab
--- nmap_leader("tn", "<Cmd>tabnew<CR>", "New [t]ab")
--- nmap_leader("tx", "<Cmd>tabclose<CR>", "E[x]clude tab")
---
--- -- Toggle showing the tabline
--- nmap_leader("tt", function()
---    if vim.o.showtabline == 2 then
---       vim.o.showtabline = 0
---    else
---       vim.o.showtabline = 2
---    end
--- end, "Toggle [t]abs")
---
--- -- Navigate tabs
--- set("n", "]t", ":tabnext<CR>", { desc = "Next tab", silent = true })
--- set("n", "[t", ":tabprevious<CR>", { desc = "Previous tab", silent = true })
+-- Create a new tab
+set({ "n", "t" }, "<localleader>tn", "<Cmd>tabnew<CR>", { desc = "New [t]ab" })
+set({ "n", "t" }, "<localleader>tx", "<Cmd>tabclose<CR>", { desc = "E[x]clude tab" })
+
+-- Toggle showing the tabline
+set({ "n", "t" }, "<localleader>tt", function()
+   if vim.o.showtabline == 2 then
+      vim.o.showtabline = 0
+   else
+      vim.o.showtabline = 2
+   end
+end, { desc = "Toggle [t]abs" })
+
+-- Navigate tabs
+set({ "n", "t" }, "]t", ":tabnext<CR>", { desc = "Next tab", silent = true })
+set({ "n", "t" }, "[t", ":tabprevious<CR>", { desc = "Previous tab", silent = true })

@@ -118,6 +118,10 @@ return function(note)
          -- require("obsidian.actions").link_inline()
          require("obsidian.actions").link_new()
       end)
+      vim.keymap.set({ "n", "x" }, "<leader>dl", function()
+         -- require("obsidian.actions").link_inline()
+         require("obsidian.actions").unlink()
+      end)
    end)
 
    if vim.b[bufnr].obsidian_help then

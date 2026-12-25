@@ -104,8 +104,8 @@ obsidian.setup({
 
    picker = {
       -- name = false,
-      name = "snacks.picker",
-      -- name = "mini.pick",
+      -- name = "snacks.picker",
+      name = "mini.pick",
       -- name = "fzf-lua",
       -- name = "telescope.nvim",
       -- name = "ui2",
